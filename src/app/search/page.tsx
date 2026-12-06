@@ -54,7 +54,7 @@ async function Results({ query }: { query: SearchQuery }) {
     if (error instanceof ApiError && error.status === 400) {
       return (
         <p role="alert" className="rounded-md border border-error p-3 text-error">
-          Die Suche konnte so nicht ausgeführt werden: {error.message}
+          Die Suche konnte so nicht ausgeführt werden. Bitte prüfe deine Angaben.
         </p>
       );
     }
