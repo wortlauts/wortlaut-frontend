@@ -1,5 +1,5 @@
 import createClient from "openapi-fetch";
-import { ApiError, describeProblem } from "./apiError";
+import { ApiError } from "./apiError";
 import { DEFAULT_API_URL } from "./config";
 import type { paths } from "./schema";
 import type { SearchResponse, SpeechDetail, TrendResponse } from "./types";
@@ -15,13 +15,12 @@ type TrendParams = NonNullable<paths["/v1/trends"]["get"]["parameters"]["query"]
 
 interface ApiResult<T> {
   data?: T;
-  error?: unknown;
   response: Response;
 }
 
-function unwrap<T>({ data, error, response }: ApiResult<T>): T {
+function unwrap<T>({ data, response }: ApiResult<T>): T {
   if (data === undefined) {
-    throw new ApiError(response.status, describeProblem(error));
+    throw new ApiError(response.status, `The API answered with status ${response.status}.`);
   }
   return data;
 }
