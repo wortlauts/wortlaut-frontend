@@ -75,3 +75,7 @@ When the API contract changes, copy its `openapi.json` here first and regenerate
 ## Stack
 
 Next.js (App Router), React, TypeScript, Tailwind CSS, openapi-fetch. Fonts, colours and icons come from the brand kit in the meta repo.
+
+## Licence
+
+The code is released under the [MIT licence](LICENSE). The brand files in `public/` (favicons, icons, `brand/` and the social image) are copyright 2026 doc.void, all rights reserved, and are not part of the MIT licence. The fonts in `src/app/fonts` keep their own licence (SIL Open Font License 1.1, texts next to the files).
