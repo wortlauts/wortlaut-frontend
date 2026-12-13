@@ -30,7 +30,12 @@ body {
 
 @layer base {
   button:not(:disabled),
+  select:not(:disabled),
   summary {
+    cursor: pointer;
+  }
+
+  ::-webkit-calendar-picker-indicator {
     cursor: pointer;
   }
 }

@@ -30,7 +30,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="de" className="h-full antialiased">
+    <html lang="de" className="h-full scheme-light-dark antialiased">
       <body className="min-h-full flex flex-col">
         <SiteHeader />
         <main className="flex flex-1 flex-col">{children}</main>
