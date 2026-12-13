@@ -27,6 +27,21 @@ export function parseHighlight(highlight: string): TextSegment[] {
   return segments;
 }
 
+export function splitIntoParagraphs(segments: TextSegment[]): TextSegment[][] {
+  const paragraphs: TextSegment[][] = [[]];
+  for (const { text, marked } of segments) {
+    text.split("\n").forEach((line, index) => {
+      if (index > 0) {
+        paragraphs.push([]);
+      }
+      if (line) {
+        paragraphs[paragraphs.length - 1].push({ text: line, marked });
+      }
+    });
+  }
+  return paragraphs.filter((paragraph) => paragraph.some((segment) => segment.text.trim()));
+}
+
 function decodeEntities(text: string): string {
   return text.replace(/&(?:amp|lt|gt|quot|#x27|#x2F);/g, (entity) => HTML_ENTITIES[entity]);
 }

@@ -107,7 +107,7 @@ async function Results({ query }: { query: SearchQuery }) {
           <ol className="flex flex-col gap-3">
             {hits.map((hit) => (
               <li key={hit.id}>
-                <HitCard hit={hit} />
+                <HitCard hit={hit} query={query} />
               </li>
             ))}
           </ol>
