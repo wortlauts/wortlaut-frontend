@@ -1,5 +1,7 @@
 "use client";
 
+import { PrimaryButton } from "@/components/PrimaryButton";
+
 export default function Error({ reset }: { reset: () => void }) {
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col items-start gap-4 px-4 py-16">
@@ -7,13 +9,9 @@ export default function Error({ reset }: { reset: () => void }) {
       <p className="text-muted">
         Die Daten sind im Moment nicht erreichbar. Bitte versuche es gleich noch einmal.
       </p>
-      <button
-        type="button"
-        onClick={reset}
-        className="rounded-md bg-primary px-5 py-2 font-medium text-on-primary"
-      >
+      <PrimaryButton type="button" onClick={reset}>
         Erneut versuchen
-      </button>
+      </PrimaryButton>
     </div>
   );
 }

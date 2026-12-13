@@ -1,5 +1,6 @@
 import { MODE_LABELS, SORT_LABELS } from "@/lib/labels";
 import type { SearchQuery } from "@/search/searchQuery";
+import { PrimaryButton } from "./PrimaryButton";
 import { SpeakerInput } from "./SpeakerInput";
 
 const KEPT_FILTERS = ["faction", "reaction", "legislative_period", "bucket", "normalize"] as const;
@@ -29,16 +30,11 @@ export function SearchForm({ query }: { query: SearchQuery }) {
           placeholder="Wort oder Satz, zum Beispiel „soziale Marktwirtschaft“"
           className={`${fieldClass} text-lg`}
         />
-        <button
-          type="submit"
-          className="rounded-md bg-primary px-5 py-2 font-medium text-on-primary"
-        >
-          Suchen
-        </button>
+        <PrimaryButton type="submit">Suchen</PrimaryButton>
       </div>
 
       <details open={advancedInUse} className="text-sm">
-        <summary className="cursor-pointer text-muted">Erweiterte Suche</summary>
+        <summary className="w-fit text-muted">Erweiterte Suche</summary>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <label className="flex flex-col gap-1">
             Suchart
