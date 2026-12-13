@@ -35,7 +35,8 @@ body {
     cursor: pointer;
   }
 
-  ::-webkit-calendar-picker-indicator {
+  ::-webkit-calendar-picker-indicator,
+  ::-webkit-search-cancel-button {
     cursor: pointer;
   }
 }
