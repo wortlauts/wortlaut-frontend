@@ -89,8 +89,10 @@ export function searchHref(query: SearchQuery, changes: SearchQuery = {}): strin
 }
 
 export function speechHref(id: string, { q, mode }: SearchQuery): string {
-  const params = new URLSearchParams({ ...(q && { q }), ...(q && mode && { mode }) });
-  return q ? `/speeches/${id}?${params}` : `/speeches/${id}`;
+  if (!q) {
+    return `/speeches/${id}`;
+  }
+  return `/speeches/${id}?${new URLSearchParams({ q, ...(mode && { mode }) })}`;
 }
 
 export function withoutParam(query: SearchQuery, name: PageParam): SearchQuery {
