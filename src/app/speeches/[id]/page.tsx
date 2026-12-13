@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getSpeech } from "@/api/speechesApi";
+import { QuoteCopier } from "@/components/QuoteCopier";
+import { SpeechText } from "@/components/SpeechText";
 import { formatDate } from "@/lib/formatDate";
 import { DELIVERY_LABELS, REACTION_LABELS, labelOf } from "@/lib/labels";
+import { parseSearchQuery } from "@/search/searchQuery";
 
 export async function generateMetadata({ params }: PageProps<"/speeches/[id]">): Promise<Metadata> {
   const speech = await getSpeech((await params).id);
@@ -11,14 +14,22 @@ export async function generateMetadata({ params }: PageProps<"/speeches/[id]">):
     : { title: "Rede nicht gefunden – Wortlaut" };
 }
 
-export default async function SpeechPage({ params }: PageProps<"/speeches/[id]">) {
-  const speech = await getSpeech((await params).id);
+export default async function SpeechPage({ params, searchParams }: PageProps<"/speeches/[id]">) {
+  const { q, mode } = parseSearchQuery(await searchParams);
+  const speech = await getSpeech((await params).id, { q, mode });
   if (speech === null) {
     notFound();
   }
 
   const { speaker, rights } = speech;
-  const paragraphs = speech.text.split("\n").filter((paragraph) => paragraph.trim());
+  const quoteSource = {
+    speaker: speaker.name,
+    faction: speaker.faction,
+    date: speech.date,
+    legislativePeriod: speech.legislative_period,
+    session: speech.session,
+    url: speech.source_url,
+  };
 
   return (
     <article className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-8">
@@ -35,11 +46,9 @@ export default async function SpeechPage({ params }: PageProps<"/speeches/[id]">
         {speech.agenda_item && <p className="text-sm">{speech.agenda_item}</p>}
       </header>
 
-      <div className="flex flex-col gap-4 text-lg leading-relaxed">
-        {paragraphs.map((paragraph, index) => (
-          <p key={index}>{paragraph}</p>
-        ))}
-      </div>
+      <QuoteCopier source={quoteSource}>
+        <SpeechText speech={speech} />
+      </QuoteCopier>
 
       {speech.reactions.length > 0 && (
         <section aria-labelledby="reactions-heading">

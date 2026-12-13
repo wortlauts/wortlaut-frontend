@@ -10,7 +10,7 @@ The web frontend: search with highlighted hits, filters, a trend chart and speec
 | --- | --- |
 | `/` | start page with the search box |
 | `/search` | hits with highlights, filters (faction, reaction, legislative period, dates, speaker), sorting, trend chart, paging. The whole state is in the URL, so every result page can be shared. |
-| `/speeches/{id}` | one speech with reactions, source link and attribution |
+| `/speeches/{id}` | one speech with reactions, source link and attribution. A search term (`q`, `mode`) is marked in the text, and a marked passage can be copied as a quote with its source. |
 | `/about` | sources, rights and known limits |
 
 ## Requirements

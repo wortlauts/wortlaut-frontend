@@ -11,6 +11,7 @@ const client = createClient<paths>({
 type SearchParams = NonNullable<
   paths["/v1/speeches/search"]["get"]["parameters"]["query"]
 >;
+type SpeechSearch = NonNullable<paths["/v1/speeches/{id}"]["get"]["parameters"]["query"]>;
 type TrendParams = NonNullable<paths["/v1/trends"]["get"]["parameters"]["query"]>;
 
 interface ApiResult<T> {
@@ -33,7 +34,7 @@ export async function getTrend(query: TrendParams): Promise<TrendResponse> {
   return unwrap(await client.GET("/v1/trends", { params: { query } }));
 }
 
-export async function getSpeech(id: string): Promise<SpeechDetail | null> {
-  const result = await client.GET("/v1/speeches/{id}", { params: { path: { id } } });
+export async function getSpeech(id: string, search: SpeechSearch = {}): Promise<SpeechDetail | null> {
+  const result = await client.GET("/v1/speeches/{id}", { params: { path: { id }, query: search } });
   return result.response.status === 404 ? null : unwrap(result);
 }

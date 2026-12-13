@@ -28,7 +28,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Get one speech with its full text, reactions and source */
+        /** Get one speech with its full text, reactions and source, optionally with a search term marked */
         get: operations["GetSpeech"];
         put?: never;
         post?: never;
@@ -169,6 +169,7 @@ export interface components {
             word_count: number;
             source_url: string;
             rights: components["schemas"]["RightsInfo"];
+            highlighted_text?: null | string;
         };
         TrendPoint: {
             key: string;
@@ -236,7 +237,10 @@ export interface operations {
     };
     GetSpeech: {
         parameters: {
-            query?: never;
+            query?: {
+                q?: string;
+                mode?: string;
+            };
             header?: never;
             path: {
                 id: string;
@@ -252,6 +256,15 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SpeechDetail"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["HttpValidationProblemDetails"];
                 };
             };
             /** @description Not Found */

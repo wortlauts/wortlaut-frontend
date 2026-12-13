@@ -1,9 +1,10 @@
 import Link from "next/link";
 import type { SearchHit } from "@/api/types";
 import { formatDate } from "@/lib/formatDate";
+import { speechHref, type SearchQuery } from "@/search/searchQuery";
 import { Highlighted } from "./Highlighted";
 
-export function HitCard({ hit }: { hit: SearchHit }) {
+export function HitCard({ hit, query }: { hit: SearchHit; query: SearchQuery }) {
   const { speaker } = hit;
 
   return (
@@ -15,7 +16,7 @@ export function HitCard({ hit }: { hit: SearchHit }) {
         </span>
       </header>
       <h2 className="font-display text-lg font-medium">
-        <Link href={`/speeches/${hit.id}`} className="hover:underline">
+        <Link href={speechHref(hit.id, query)} className="hover:underline">
           {speaker.name}
           {speaker.faction ? ` (${speaker.faction})` : ""}
         </Link>

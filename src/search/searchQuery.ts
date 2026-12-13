@@ -26,7 +26,9 @@ const API_DEFAULTS: SearchQuery = { mode: "stem", sort: "relevance" };
 
 const WHOLE_NUMBER = /^\d+$/;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const SEARCH_MODE = /^(stem|phrase|fuzzy)$/;
 const FORMAT_OF: Partial<Record<PageParam, RegExp>> = {
+  mode: SEARCH_MODE,
   page: WHOLE_NUMBER,
   legislative_period: WHOLE_NUMBER,
   from: ISO_DATE,
@@ -84,6 +86,11 @@ export function searchHref(query: SearchQuery, changes: SearchQuery = {}): strin
   }
   const queryString = params.toString();
   return queryString ? `/search?${queryString}` : "/search";
+}
+
+export function speechHref(id: string, { q, mode }: SearchQuery): string {
+  const params = new URLSearchParams({ ...(q && { q }), ...(q && mode && { mode }) });
+  return q ? `/speeches/${id}?${params}` : `/speeches/${id}`;
 }
 
 export function withoutParam(query: SearchQuery, name: PageParam): SearchQuery {
