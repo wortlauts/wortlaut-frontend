@@ -35,8 +35,8 @@ export function FacetGroup({
               <Link
                 href={searchHref(query, { [param]: isSelected ? undefined : value })}
                 aria-current={isSelected ? "true" : undefined}
-                className={`flex justify-between gap-2 rounded-sm px-2 py-1 hover:bg-surface-sunken ${
-                  isSelected ? "bg-hit font-medium" : ""
+                className={`flex justify-between gap-2 rounded-sm px-2 py-1 ${
+                  isSelected ? "bg-hit font-medium hover:underline" : "hover:bg-foreground/10"
                 }`}
               >
                 <span>{labelOf(value)}</span>

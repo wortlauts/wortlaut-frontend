@@ -1,21 +1,14 @@
-import Link from "next/link";
 import { getTrend } from "@/api/speechesApi";
 import { BUCKET_LABELS } from "@/lib/labels";
 import { searchHref, toApiTrendQuery, type SearchQuery } from "@/search/searchQuery";
+import { SelectableLink } from "./SelectableLink";
 import { TrendChart } from "./TrendChart";
-
-const toggleClass = "rounded-sm px-3 py-1 hover:bg-surface-sunken";
-const activeToggleClass = "bg-primary text-on-primary hover:bg-primary";
 
 function Toggle({ href, active, children }: { href: string; active: boolean; children: React.ReactNode }) {
   return (
-    <Link
-      href={href}
-      aria-current={active ? "true" : undefined}
-      className={`${toggleClass} ${active ? activeToggleClass : ""}`}
-    >
+    <SelectableLink href={href} aria-current={active ? "true" : undefined}>
       {children}
-    </Link>
+    </SelectableLink>
   );
 }
 

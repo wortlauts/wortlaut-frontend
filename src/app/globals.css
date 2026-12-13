@@ -28,6 +28,19 @@ body {
   font-family: var(--wl-font-text);
 }
 
+@layer base {
+  button:not(:disabled),
+  select:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  ::-webkit-calendar-picker-indicator,
+  ::-webkit-search-cancel-button {
+    cursor: pointer;
+  }
+}
+
 :focus-visible {
   outline: 2px solid var(--wl-focus);
   outline-offset: 2px;
