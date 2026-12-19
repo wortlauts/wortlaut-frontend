@@ -59,14 +59,19 @@ export function toApiSearchQuery(query: SearchQuery) {
   };
 }
 
+export function hasTrend({ q, speaker }: SearchQuery): boolean {
+  return Boolean(q || speaker);
+}
+
 export function toApiTrendQuery(query: SearchQuery) {
-  const { q, mode, faction, bucket, normalize } = query;
+  const { q, mode, faction, speaker, bucket, normalize } = query;
   return {
-    q: q ?? "",
+    q,
     mode,
     faction,
+    speaker,
     bucket,
-    normalize: normalize === "true",
+    normalize: Boolean(q) && normalize === "true",
   };
 }
 

@@ -11,6 +11,7 @@ import { TrendSection } from "@/components/TrendSection";
 import { REACTION_LABELS, labelOf } from "@/lib/labels";
 import { pageCount } from "@/lib/pagination";
 import {
+  hasTrend,
   isCanonical,
   parseSearchQuery,
   searchHref,
@@ -85,7 +86,7 @@ async function Results({ query }: { query: SearchQuery }) {
       </aside>
 
       <div className="flex min-w-0 flex-col gap-4">
-        {query.q && (
+        {hasTrend(query) && (
           <Suspense fallback={<p className="text-sm text-muted">Verlauf wird geladen …</p>}>
             <TrendSection query={query} />
           </Suspense>
