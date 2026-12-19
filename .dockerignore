@@ -8,3 +8,7 @@ openapi/
 *.md
 tsconfig.tsbuildinfo
 next-env.d.ts
+e2e/
+playwright.config.ts
+test-results/
+playwright-report/
