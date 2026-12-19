@@ -4,9 +4,9 @@ import { TERM_REJECTED_BY_API, TERM_WHILE_API_IS_DOWN } from "../support/fixture
 test("a search the API rejects is explained in German", async ({ page }) => {
   await page.goto(`/search?q=${encodeURIComponent(TERM_REJECTED_BY_API)}`);
 
-  await expect(
-    page.getByRole("alert").filter({ hasText: "Die Suche konnte so nicht ausgeführt werden. Bitte prüfe deine Angaben." }),
-  ).toBeVisible();
+  const message = "Die Suche konnte so nicht ausgeführt werden. Bitte prüfe deine Angaben.";
+
+  await expect(page.getByRole("alert").filter({ hasText: message })).toBeVisible();
 });
 
 test("an unreachable API shows the error page with a retry button", async ({ page }) => {

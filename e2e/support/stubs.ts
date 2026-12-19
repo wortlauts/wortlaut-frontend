@@ -23,6 +23,7 @@ import {
   speechWithMarkedTerm,
   suggestionOf,
   trendResponse,
+  type TrendCount,
 } from "./responses";
 
 export interface Stub {
@@ -48,6 +49,10 @@ function fail(path: string, when: Stub["when"], status: number, title: string): 
 const SPD_SPEECHES = [SPEECH_ABOUT_DIGITALISATION, EARLIER_SPEECH_OF_SAME_SPEAKER];
 const LISTED_SPEECHES = [...SPEECHES_ABOUT_DIGITALISATION, ...BUDGET_SPEECHES];
 
+const YEARS_WITH_TERM: TrendCount[] = [["2022", 1, 1], ["2023", 0, 0], ["2024", 0, 0], ["2025", 2, 2]];
+const YEARS_OF_SPEAKER: TrendCount[] = [["2022", 1, 1], ["2023", 0, 0], ["2024", 0, 0], ["2025", 1, 1]];
+const PERIODS_WITH_TERM: TrendCount[] = [["20", 1, 1], ["21", 2, 2]];
+
 export const STUBS: Stub[] = [
   answer(SEARCH, { q: TERM }, searchResponse(SPEECHES_ABOUT_DIGITALISATION, { term: TERM })),
   answer(SEARCH, { q: TERM, faction: "SPD" }, searchResponse(SPD_SPEECHES, { term: TERM })),
@@ -58,7 +63,11 @@ export const STUBS: Stub[] = [
   ),
   answer(SEARCH, { speaker: SPEAKER }, searchResponse(SPEECHES_OF_SPEAKER)),
   answer(SEARCH, { q: TERM_WITHOUT_HITS }, searchResponse([])),
-  answer(SEARCH, { q: TERM_WITH_MANY_HITS }, searchResponse(BUDGET_SPEECHES.slice(0, PAGE_SIZE), { total: BUDGET_SPEECHES.length })),
+  answer(
+    SEARCH,
+    { q: TERM_WITH_MANY_HITS },
+    searchResponse(BUDGET_SPEECHES.slice(0, PAGE_SIZE), { total: BUDGET_SPEECHES.length }),
+  ),
   answer(
     SEARCH,
     { q: TERM_WITH_MANY_HITS, page: "2" },
@@ -68,15 +77,19 @@ export const STUBS: Stub[] = [
   fail(SEARCH, { q: TERM_REJECTED_BY_API }, 400, "Bad Request"),
   fail(SEARCH, { q: TERM_WHILE_API_IS_DOWN }, 503, "Service Unavailable"),
 
-  answer(TREND, { q: TERM }, trendResponse("year", [["2022", 1, 1], ["2023", 0, 0], ["2024", 0, 0], ["2025", 2, 2]])),
-  answer(TREND, { q: TERM, bucket: "legislative_period" }, trendResponse("legislative_period", [["20", 1, 1], ["21", 2, 2]])),
+  answer(TREND, { q: TERM }, trendResponse("year", YEARS_WITH_TERM)),
+  answer(TREND, { q: TERM, bucket: "legislative_period" }, trendResponse("legislative_period", PERIODS_WITH_TERM)),
   answer(
     TREND,
     { q: TERM, bucket: "legislative_period", normalize: "true" },
-    trendResponse("legislative_period", [["20", 1, 1], ["21", 2, 2]], true),
+    trendResponse("legislative_period", PERIODS_WITH_TERM, true),
   ),
-  answer(TREND, { speaker: SPEAKER }, trendResponse("year", [["2022", 1, 1], ["2023", 0, 0], ["2024", 0, 0], ["2025", 1, 1]])),
-  answer(TREND, { q: TERM_WITH_MANY_HITS }, trendResponse("year", [["2026", BUDGET_SPEECH_COUNT, BUDGET_SPEECH_COUNT]])),
+  answer(TREND, { speaker: SPEAKER }, trendResponse("year", YEARS_OF_SPEAKER)),
+  answer(
+    TREND,
+    { q: TERM_WITH_MANY_HITS },
+    trendResponse("year", [["2026", BUDGET_SPEECH_COUNT, BUDGET_SPEECH_COUNT]]),
+  ),
   answer(TREND, { q: TERM_WITHOUT_HITS }, trendResponse("year", [["2026", 0, BUDGET_SPEECH_COUNT]])),
   fail(TREND, { q: TERM_WITHOUT_TREND }, 503, "Service Unavailable"),
 
@@ -84,6 +97,10 @@ export const STUBS: Stub[] = [
   answer(SUGGEST, { q: SPEAKER }, [suggestionOf(SPEECH_ABOUT_DIGITALISATION)]),
 
   ...LISTED_SPEECHES.map((speech) => answer(speechPath(speech.id), {}, speech)),
-  answer(speechPath(SPEECH_ABOUT_DIGITALISATION.id), { q: TERM }, speechWithMarkedTerm(SPEECH_ABOUT_DIGITALISATION, TERM)),
+  answer(
+    speechPath(SPEECH_ABOUT_DIGITALISATION.id),
+    { q: TERM },
+    speechWithMarkedTerm(SPEECH_ABOUT_DIGITALISATION, TERM),
+  ),
   fail(speechPath(UNKNOWN_SPEECH_ID), {}, 404, "Not Found"),
 ];

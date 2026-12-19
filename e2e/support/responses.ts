@@ -11,7 +11,7 @@ const EXCERPT_LENGTH = 200;
 export const PAGE_SIZE = 20;
 
 type Bucket = "year" | "legislative_period";
-type TrendCount = [key: string, count: number, total: number];
+export type TrendCount = [key: string, count: number, total: number];
 
 export function markTerm(text: string, term: string): string {
   return text.replaceAll(term, `<mark>${term}</mark>`);
