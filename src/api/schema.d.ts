@@ -45,7 +45,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Count the speeches containing a term per year or legislative period, optionally normalised */
+        /** Count the speeches containing a term (or all speeches without one) per year or legislative period, optionally normalised */
         get: operations["GetTrends"];
         put?: never;
         post?: never;
@@ -286,6 +286,7 @@ export interface operations {
                 bucket?: string;
                 normalize?: boolean;
                 faction?: string;
+                speaker?: string;
             };
             header?: never;
             path?: never;

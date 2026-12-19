@@ -6,6 +6,7 @@ import { Highlighted } from "./Highlighted";
 
 export function HitCard({ hit, query }: { hit: SearchHit; query: SearchQuery }) {
   const { speaker } = hit;
+  const startsMidSpeech = Boolean(query.q);
 
   return (
     <article className="rounded-lg border border-border bg-surface p-4">
@@ -27,7 +28,8 @@ export function HitCard({ hit, query }: { hit: SearchHit; query: SearchQuery }) 
       <ul className="mt-3 flex flex-col gap-2">
         {(hit.highlights ?? []).map((highlight, index) => (
           <li key={index} className="whitespace-pre-line border-l-2 border-border pl-3">
-            …<Highlighted highlight={highlight} />…
+            {startsMidSpeech && "…"}
+            <Highlighted highlight={highlight} />…
           </li>
         ))}
       </ul>
