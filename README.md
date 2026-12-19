@@ -70,11 +70,23 @@ When the API contract changes, copy its `openapi.json` here first and regenerate
 | `npm run build` | production build |
 | `npm run start` | serve the production build |
 | `npm run lint` | ESLint |
+| `npm run test:e2e` | end-to-end tests with Playwright |
 | `npm run generate:api` | regenerate the API types |
+
+## End-to-end tests
+
+The tests in `e2e/` drive the real app in Chromium. They need no API and no Elasticsearch: Playwright starts a small fake API with fixed, typed responses (`e2e/support/stubs.ts`), builds the app against it and serves it on port 3100.
+
+```powershell
+npx playwright install chromium
+npm run test:e2e
+```
+
+The first command downloads the browser once. A request without a matching stub is answered with `501` and logged, so a test fails visibly when the app asks the API for something new. When the API contract changes, the typed fixtures stop compiling and show what to adjust.
 
 ## Stack
 
-Next.js (App Router), React, TypeScript, Tailwind CSS, openapi-fetch. Fonts, colours and icons come from the brand kit in the meta repo.
+Next.js (App Router), React, TypeScript, Tailwind CSS, openapi-fetch, Playwright. Fonts, colours and icons come from the brand kit in the meta repo.
 
 ## Licence
 
