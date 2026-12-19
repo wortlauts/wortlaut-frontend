@@ -24,6 +24,13 @@ test("a search from the start page lists the speeches with the term marked", asy
   await expect(page.getByRole("article").first().locator("mark")).toHaveText(TERM);
 });
 
+test("default and invalid parameters are removed from the address", async ({ page }) => {
+  await page.goto(`/search?q=${TERM}&mode=stem&sort=relevance&from=morgen`);
+
+  await expect(page).toHaveURL(`/search?q=${TERM}`);
+  await expect(page.getByRole("article")).toHaveCount(SPEECHES_ABOUT_DIGITALISATION.length);
+});
+
 test("a search without hits offers to reset the filters", async ({ page }) => {
   await page.goto(`/search?q=${TERM_WITHOUT_HITS}&faction=SPD`);
 
